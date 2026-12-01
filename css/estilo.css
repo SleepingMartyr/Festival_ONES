@@ -1,0 +1,720 @@
+/* =========================================
+   Festival ONES — Hoja de estilos
+   ========================================= */
+
+
+/* ---- 1. Reinicio ---- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+img,
+picture,
+svg,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+h1, h2, h3, h4,
+p, figure, blockquote {
+    margin-block: 0;
+}
+
+
+/* ---- 2. Variables ---- */
+
+:root {
+    /* Paleta */
+    --azul-noche: #0B1D33;
+    --turquesa: #17A2A0;
+    --turquesa-oscuro: #0E7C7B;
+    --coral: #FF6B4A;
+    --arena: #F4E4C9;
+    --blanco: #FAF7F2;
+    --rojo: #C0392B;
+
+    /* Uso */
+    --color-texto: var(--azul-noche);
+    --color-fondo: var(--blanco);
+    --color-enlace: var(--turquesa-oscuro);
+    --color-acento: var(--coral);
+    --color-superficie: var(--arena);
+    --color-error: var(--rojo);
+
+    /* Escala de espaciado */
+    --esp-xs: 0.5rem;
+    --esp-s: 1rem;
+    --esp-m: 1.5rem;
+    --esp-l: 3rem;
+    --esp-xl: 5rem;
+
+    /* Ancho máximo de lectura */
+    --ancho-texto: 70ch;
+    --ancho-max: 75rem;
+
+    /* Tipografía */
+    --fuente-titulos: Georgia, "Times New Roman", serif;
+    --fuente-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --texto-s: 0.875rem;
+    --texto-m: 1rem;
+    --texto-l: 1.25rem;
+    --texto-xl: 1.563rem;
+    --texto-2xl: 1.953rem;
+    --texto-3xl: 2.441rem;
+    --interlineado-texto: 1.6;
+    --interlineado-titulo: 1.2;
+
+    /* Z-Index */
+    --z-normal: 1;
+    --z-cabecera: 100;
+    --z-menu-movil: 200;
+    --z-modal: 300;
+}
+
+
+/* ---- 3. Estilos base ---- */
+
+body {
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-m);
+    line-height: var(--interlineado-texto);
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+}
+
+h1, h2, h3 {
+    font-family: var(--fuente-titulos);
+    line-height: var(--interlineado-titulo);
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(var(--texto-2xl), 5vw, var(--texto-3xl));
+}
+
+h2 {
+    font-size: var(--texto-xl);
+}
+
+h3 {
+    font-size: var(--texto-l);
+}
+
+a {
+    color: var(--color-enlace);
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+:target {
+    scroll-margin-top: 6rem;
+}
+
+small,
+.nota-legal {
+    font-size: var(--texto-s);
+}
+
+::selection {
+    background-color: var(--color-acento);
+    color: var(--azul-noche);
+}
+
+li::marker {
+    color: var(--color-acento);
+}
+
+
+/* ---- 4. Composición ---- */
+
+main > * + *,
+section > * + * {
+    margin-block-start: var(--esp-s);
+}
+
+section {
+    margin-block-start: var(--esp-l);
+}
+
+.contenedor {
+    max-width: var(--ancho-max);
+    margin-inline: auto;
+    padding-inline: var(--esp-s);
+}
+
+main {
+    max-width: var(--ancho-texto);
+    margin-inline: auto;
+    padding-inline: var(--esp-s);
+}
+
+body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+}
+
+body > * {
+    min-width: 0;
+}
+
+/* Cabecera hero */
+.cabecera-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Cabecera sitio */
+.cabecera-sitio .contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-s);
+}
+
+.cabecera-sitio nav ul {
+    display: flex;
+    gap: var(--esp-m);
+    flex-wrap: wrap;
+}
+
+/* Menú móvil */
+.menu-movil ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-xs);
+}
+
+/* Reclamos */
+.reclamos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-l);
+}
+
+.reclamos > * {
+    flex: 1 1 240px;
+}
+
+/* Rejilla de artistas */
+.rejilla-artistas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--esp-m);
+}
+
+/* Distribución de las tarjetas de artista */
+.tarjeta-artista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-s);
+}
+
+/* Distribución del contenido de entradas */
+.entradas-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--esp-m);
+}
+
+/* Galería */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--esp-s);
+}
+
+.galeria figure:first-child {
+    grid-column: auto;
+    grid-row: auto;
+}
+
+/* Pie sitio */
+.pie-sitio .contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--esp-m);
+}
+
+/* Pie legal */
+.pie-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-s);
+}
+
+/* Botón volver arriba */
+.volver-arriba {
+    display: grid;
+    place-items: center;
+}
+
+
+/* ---- 5. Componentes ---- */
+
+/* Aviso */
+.aviso p {
+    color: var(--color-acento);
+    font-size: 1rem;
+}
+
+/* Cabecera hero */
+.cabecera-hero {
+    background-image:
+        linear-gradient(rgb(11 29 51 / 55%), rgb(11 29 51 / 75%)),
+        url("../img/cabecera-1600.jpg");
+    background-size: cover;
+    background-position: center;
+    color: var(--color-fondo);
+    text-align: center;
+    min-height: 40vh;
+    padding: var(--esp-m) var(--esp-s);
+}
+
+/* Cabecera sitio */
+.cabecera-sitio {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-cabecera);
+    background-color: var(--azul-noche);
+    color: var(--blanco);
+    padding-block: var(--esp-s);
+    box-shadow: 0 2px 12px rgb(11 29 51 / 10%);
+}
+
+.cabecera-sitio a {
+    color: var(--blanco);
+}
+
+.cabecera-sitio img {
+    width: 160px;
+}
+
+nav a[aria-current="page"] {
+    font-weight: bold;
+    border-bottom: 2px solid var(--color-acento);
+}
+
+a[href^="http"]::after {
+    content: " ↗";
+    font-size: 0.8em;
+}
+
+a[href$=".pdf"]::after {
+    content: " (PDF)";
+    font-size: 0.875em;
+}
+
+/* Menú móvil */
+.menu-movil summary {
+    cursor: pointer;
+    padding: var(--esp-xs) var(--esp-s);
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    list-style: none;
+}
+
+.menu-movil ul {
+    margin-block-start: var(--esp-s);
+    padding: 0;
+    list-style: none;
+}
+
+/* Tarjeta de artistas */
+.tarjeta-artista {
+    position: relative;
+    overflow: hidden;
+    color: var(--color-texto);
+    font-size: 1rem;
+    padding: var(--esp-m);
+    background-color: var(--color-fondo);
+    border: 1px solid rgb(11 29 51 / 12%);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgb(11 29 51 / 8%);
+}
+
+.tarjeta-artista .horario {
+    margin-block-start: auto;
+}
+
+.tarjeta-artista img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.tarjeta-artista h3 {
+    margin-block-start: var(--esp-s);
+}
+
+a,
+.tarjeta-artista,
+button {
+    transition:
+        color 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease,
+        transform 200ms ease-out,
+        box-shadow 200ms ease-out;
+}
+
+.tarjeta-artista:hover {
+    border-color: var(--color-acento);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgb(11 29 51 / 15%);
+}
+
+/* Etiqueta agotado */
+.etiqueta-agotado {
+    position: absolute;
+    top: var(--esp-xs);
+    right: var(--esp-xs);
+    z-index: var(--z-normal);
+    padding: 0.25rem 0.75rem;
+    background-color: var(--color-acento);
+    color: var(--azul-noche);
+    font-size: var(--texto-s);
+    font-weight: bold;
+    border-radius: 999px;
+}
+
+/* Tablas */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th,
+td {
+    padding: var(--esp-xs) var(--esp-s);
+    border-bottom: 1px solid rgb(11 29 51 / 15%);
+    text-align: left;
+}
+
+thead th {
+    background-color: var(--color-superficie);
+}
+
+tbody tr:nth-child(even) {
+    background-color: rgb(11 29 51 / 4%);
+}
+
+tbody tr:last-child td,
+tbody tr:last-child th {
+    border-bottom: none;
+}
+
+caption {
+    padding-block-end: var(--esp-xs);
+    font-weight: bold;
+    text-align: left;
+}
+
+/* Galería */
+.galeria figure {
+    margin: 0;
+}
+
+.galeria img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.galeria figure:first-child img {
+    height: 100%;
+}
+
+/* Formularios */
+form p {
+    margin-block: var(--esp-s);
+}
+
+label {
+    display: block;
+    margin-block-end: 0.25rem;
+    font-weight: 600;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    max-width: 30rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid rgb(11 29 51 / 30%);
+    border-radius: 6px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+}
+
+button {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-acento);
+    color: var(--azul-noche);
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--turquesa);
+    color: var(--blanco);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+input:invalid:not(:placeholder-shown),
+textarea:invalid:not(:placeholder-shown) {
+    border-color: var(--color-error);
+}
+
+input:focus:invalid {
+    outline-color: var(--color-error);
+}
+
+/* Pie sitio */
+.pie-sitio {
+    margin-block-start: var(--esp-xl);
+    padding-block: var(--esp-l);
+    background-color: var(--azul-noche);
+    color: var(--blanco);
+}
+
+.pie-sitio a {
+    color: var(--arena);
+}
+
+/* Pie legal */
+.pie-legal {
+    color: var(--color-enlace);
+    font-size: 1rem;
+    list-style: none;
+    padding: 0;
+}
+
+
+/* ---- 6. Utilidades ---- */
+
+/* Saltar al contenido */
+.salto {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    z-index: var(--z-modal);
+    padding: var(--esp-xs) var(--esp-s);
+    background: var(--azul-noche);
+    color: var(--blanco);
+}
+
+.salto:focus {
+    top: 0;
+}
+
+/* Contenedor para tablas desplazables */
+.tabla-scroll {
+    overflow-x: auto;
+}
+
+/* Botón volver arriba*/
+.volver-arriba {
+    position: fixed;
+    right: var(--esp-s);
+    bottom: var(--esp-s);
+    z-index: var(--z-cabecera);
+    width: 3rem;
+    height: 3rem;
+    background: var(--azul-noche);
+    color: var(--blanco);
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+
+/* ---- 7. Adaptaciones ---- */
+
+/* Adaptación de tamaño */
+@media (min-width: 56rem) {
+    /* Cabecera hero */
+    .cabecera-hero {
+        min-height: 60vh;
+        padding: var(--esp-xl) var(--esp-m);
+    }
+
+    /* Cabecera sitio */
+    .cabecera-sitio .contenedor {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .cabecera-sitio img {
+        width: 220px;
+    }
+
+    /* Menú móvil */
+    .menu-movil summary {
+        display: none;
+    }
+
+    .menu-movil ul {
+        flex-direction: row;
+        gap: var(--esp-m);
+        margin-block-start: 0;
+    }
+
+    .menu-movil > ul {
+        display: flex !important;
+    }
+
+    /* Entradas */
+    .entradas-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: var(--esp-l);
+        align-items: start;
+    }
+
+    /* Galería */
+    .galeria figure:first-child {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+}
+
+/* Modo oscuro */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-fondo: #0B1D33;
+        --color-texto: #FAF7F2;
+        --color-superficie: #16304F;
+    }
+
+    .tarjeta-artista {
+        border: 1px solid rgb(250 247 242 / 18%);
+        box-shadow:  
+            0 2px 6px rgb(0 0 0 / 25%),
+            0 0 12px rgb(250 247 242 / 6%);
+    }
+
+    th,
+    td {
+        border-bottom: 1px solid rgb(250 247 242 / 18%);
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: rgb(250 247 242 / 4%);
+    }
+}
+
+/* Preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Impresión */
+@media print {
+
+    /* Eliminar lo que no es necesario */
+    .cabecera-sitio nav,
+    .menu-movil,
+    .pie-legal,
+    .salto,
+    .volver-arriba {
+        display: none;
+    }
+
+    /* Tinta */
+    body {
+        background: white;
+        color: black;
+        font-size: 11pt;
+    }
+
+    /* Enlaces */
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+        color: #555;
+    }
+
+    /* Recortes */
+    main {
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .contenedor {
+        max-width: none;
+        padding: 0;
+    }
+
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+
+    figure,
+    table,
+    pre {
+        break-inside: avoid;
+    }
+
+    p {
+        orphans: 3;
+        widows: 3;
+    }
+
+    /* Desbordamiento */
+    body > * {
+        min-width: 0;
+    }
+}
+
+/* Configuración de la hoja */
+@page {
+    size: A4;
+    margin: 24mm 19mm 20mm;
+}
