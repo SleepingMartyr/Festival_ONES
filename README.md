@@ -24,18 +24,18 @@ Hecho:
         - Modelo de caja y componentes
         - Accesibilidad
         - Estados de interacción y selectores avanzados
-	- Maquetación con Flexbox y Grid
-	- Botón para volver arriba
-	- Diseño responsive
-	- Modo oscuro
-	- Movimiento reducido 
-	- Transiciones y sombras
-	- Organización de la hoja de estilos
-	- Mapa incrustado
-	- CSS para impresión
-	- Vídeo con subtítulos
-	- Publicación del sitio en GitHub Pages
-	- Puntuación superior a 95 en la auditoría de accesibilidad de PageSpeed Insights
+		- Maquetación con Flexbox y Grid
+		- Botón para volver arriba
+		- Diseño responsive
+		- Modo oscuro
+		- Movimiento reducido 
+		- Transiciones y sombras
+		- Organización de la hoja de estilos
+		- Mapa incrustado
+		- CSS para impresión
+		- Vídeo con subtítulos
+		- Publicación del sitio en GitHub Pages
+		- Puntuación superior a 95 en la auditoría de accesibilidad de PageSpeed Insights
 
 Pendiente:
 	- En principio, no queda ninguna tarea pendiente para esta entrega
