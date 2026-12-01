@@ -1,14 +1,14 @@
 Hecho:
 
 1. Completadas las siete páginas del sitio y el CSS hasta el tema 18:
-index.html
-artistas.html
-horarios.html
-entradas.html
-galeria.html
-contacto.html
-propuestas.html
-estilo.css
+- index.html
+- artistas.html
+- horarios.html
+- entradas.html
+- galeria.html
+- contacto.html
+- propuestas.html
+- estilo.css
 
 2. Implementados los contenidos trabajados hasta el tema 18:
 - Navegación entre páginas
